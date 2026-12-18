@@ -1,6 +1,6 @@
 manifestVersion: 1
 name: "@dougschaefer/x-posts"
-version: "2026.12.17.1"
+version: "2026.12.17.2"
 description: "Follow public accounts on X through the official X API v2 with an app-only bearer token, and keep their recent posts with attached photos resolved to downloadable URLs. Built for pay-per-use billing: the first run reads only the latest few posts, and every later run asks only for posts newer than the newest one kept, so polling a quiet account has no per-post charge when nothing is new. Replies and reposts are left out unless asked for. Each account's posts are kept newest first in one record, capped, with the ids new on each run listed separately so a workflow can act on just those. Retries a 429 only if the rate-limit window reopens within a minute (otherwise it fails at once naming the reset time), retries 5xx with backoff, and treats X's 200-with-errors answers as errors. Read-only; never posts and never scrapes x.com."
 license: MIT
 repository: https://github.com/dougschaefer6/swamp-x-posts

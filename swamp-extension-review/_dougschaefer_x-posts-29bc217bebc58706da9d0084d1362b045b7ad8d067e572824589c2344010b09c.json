@@ -1,0 +1,82 @@
+{
+  "extension": "@dougschaefer/x-posts",
+  "version": "2026.12.17.2",
+  "reviewedAt": "2026-12-18T00:20:41Z",
+  "dimensions": [
+    {
+      "id": "credentials-secrets",
+      "verdict": "pass",
+      "note": "Code unchanged from the 2026.12.17.1 review (diff is README and version strings only). Bearer token marked sensitive and vault-wired; never logged or included in errors."
+    },
+    {
+      "id": "logging-quality",
+      "verdict": "pass",
+      "note": "Code unchanged from the 2026.12.17.1 review (diff is README and version strings only). Entry and completion logs with placeholders; completion log notes truncation."
+    },
+    {
+      "id": "error-handling",
+      "verdict": "pass",
+      "note": "Code unchanged from the 2026.12.17.1 review (diff is README and version strings only). Nothing written until every page is read; non-JSON 200, missing user id and far-off 429 raise clear errors; the last 429 error carries the reset time."
+    },
+    {
+      "id": "testing-completeness",
+      "verdict": "pass",
+      "note": "Code unchanged from the 2026.12.17.1 review (diff is README and version strings only). createModelTestContext tests against a local fake API: first run, since_id with pagination and truncation, cached userId, exclude, note_tweet, failure before write, 401 not retried, far-off 429, non-JSON 200."
+    },
+    {
+      "id": "idempotency-resilience",
+      "verdict": "pass",
+      "note": "Code unchanged from the 2026.12.17.1 review (diff is README and version strings only). A failed run writes nothing and leaves newestId in place; truncation is flagged and documented as skipping the gap."
+    },
+    {
+      "id": "api-contracts",
+      "verdict": "pass",
+      "note": "Code unchanged from the 2026.12.17.1 review (diff is README and version strings only). pagination_token/next_token, since_id, exclude, note_tweet, max_results 5-100, x-rate-limit-reset and retry-after match docs.x.com."
+    },
+    {
+      "id": "resource-management",
+      "verdict": "pass",
+      "note": "Code unchanged from the 2026.12.17.1 review (diff is README and version strings only). Every body read; every request has a timeout."
+    },
+    {
+      "id": "published-surface-hygiene",
+      "verdict": "pass",
+      "note": "README rewritten in 2026.12.17.2 (voice pass, no technical changes); re-scanned for secrets, personal names and internal references, none found. Manifest, JSDoc and README wording now match the code (re-review item 1 fixed); fixtures use only public post ids."
+    },
+    {
+      "id": "schema-strictness",
+      "verdict": "pass",
+      "note": "Code unchanged from the 2026.12.17.1 review (diff is README and version strings only). No passthrough; handle regex blocks path injection."
+    },
+    {
+      "id": "lifetime-gc",
+      "verdict": "pass",
+      "note": "Code unchanged from the 2026.12.17.1 review (diff is README and version strings only). Infinite lifetime with GC at 100 versions."
+    },
+    {
+      "id": "crud-completeness",
+      "verdict": "na",
+      "note": "Code unchanged from the 2026.12.17.1 review (diff is README and version strings only). Read-only."
+    },
+    {
+      "id": "preflight-checks",
+      "verdict": "na",
+      "note": "Code unchanged from the 2026.12.17.1 review (diff is README and version strings only). No mutating methods."
+    },
+    {
+      "id": "instance-names",
+      "verdict": "pass",
+      "note": "Code unchanged from the 2026.12.17.1 review (diff is README and version strings only). Instance is the lowercased handle."
+    },
+    {
+      "id": "data-access",
+      "verdict": "pass",
+      "note": "Code unchanged from the 2026.12.17.1 review (diff is README and version strings only). Reads previous state with readResource."
+    },
+    {
+      "id": "version-upgrades",
+      "verdict": "na",
+      "note": "2026.12.17.2 is a documentation-only release: README text and version strings changed, schemas and data shapes did not, so no upgrade step is needed. First release."
+    }
+  ]
+}

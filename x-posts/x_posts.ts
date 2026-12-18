@@ -86,7 +86,7 @@ interface Ctx {
  */
 export const model = {
   type: "@dougschaefer/x-posts",
-  version: "2026.12.17.1",
+  version: "2026.12.17.2",
   globalArguments: GlobalArgsSchema,
   resources: {
     timeline: {
